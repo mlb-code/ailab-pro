@@ -1,0 +1,101 @@
+/* חלון "השאר פרטים" לכל שירות (28.11.2026).
+   כל קישור או כפתור עם data-lead="שם השירות" פותח חלון קטן: שם, טלפון, ומה צריך.
+   השליחה הולכת לאותו סקריפט לידים של הטופס הראשי (גיליון + מייל למאיר), עם שם השירות בשדה product.
+   "התקבל" רק אחרי תשובה 2xx וגם success:true. כל כשל: הודעת כשל + וואטסאפ עם אותם פרטים.
+   קישור עם href אמיתי נשאר קישור לגוגל ולמי שאין לו JS; כאן הלחיצה נעצרת ופותחת את החלון. */
+(function () {
+  var LEADS_URL = 'https://script.google.com/macros/s/AKfycbwYeWvF6HfrWjmJeVGk4srgwOFDBB7sRDx-_cNvwoZAN_U41es1r4AU2m26iiFBJfflcw/exec';
+  var WA_BASE = 'https://wa.me/972546500795?text=';
+  var css = ''
+    + '.ld{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(17,19,26,.55)}'
+    + '.ld.on{display:flex}'
+    + '.ld .form{width:100%;max-width:440px;max-height:calc(100dvh - 32px);overflow:auto}'
+    + '.ld h2{font-family:var(--head);font-weight:800;font-size:1.35rem;line-height:1.2;letter-spacing:-.02em;color:var(--ink);padding-inline-end:40px}'
+    + '.ld .ld-sub{font-size:.95rem;color:var(--fg-2);margin-top:-6px}'
+    + '.ld textarea{width:100%;min-height:84px;padding:12px 16px;border:1.5px solid var(--line-2);border-radius:14px;background:var(--bg);font:inherit;font-size:1rem;color:var(--ink);resize:vertical}'
+    + '.ld textarea:focus{outline:3px solid var(--blue);outline-offset:1px;border-color:var(--blue);background:#fff}'
+    + '.ld .ld-x{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}'
+    + '.ld .ld-more{font-size:.9rem;font-weight:700;color:var(--blue);text-decoration:underline;text-underline-offset:5px}'
+    + '.ld .ok.show,.ld .err.show{display:block}'
+    + '@media (max-width:560px){.ld{align-items:flex-end;padding:0}.ld .form{max-width:none;border-radius:22px 22px 0 0;max-height:92dvh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}}'
+    + 'html.ld-open{overflow:hidden}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  var box = document.createElement('div');
+  box.className = 'ld'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'ld-h');
+  box.innerHTML = ''
+    + '<form class="form" novalidate>'
+    + '<button type="button" class="ld-x" aria-label="סגירה">×</button>'
+    + '<h2 id="ld-h"></h2>'
+    + '<p class="ld-sub">משאירים פרטים, ומאיר חוזר אליך תוך יום עסקים עם הצעה שמתאימה לעסק שלך.</p>'
+    + '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden">'
+    + '<div class="field"><label for="ld-name">שם</label><input type="text" id="ld-name" name="name" placeholder="איך קוראים לך?" required autocomplete="name"></div>'
+    + '<div class="field"><label for="ld-phone">טלפון (וואטסאפ)</label><input type="tel" id="ld-phone" name="phone" placeholder="050-0000000" required autocomplete="tel"></div>'
+    + '<div class="field"><label for="ld-goal">מה העסק, ומה צריך? (לא חובה)</label><textarea id="ld-goal" name="goal" placeholder="למשל: קליניקה, רוצה אתר עם קביעת תורים"></textarea></div>'
+    + '<button type="submit" class="btn acc">לשלוח, ושיחזרו אליי ←</button>'
+    + '<div class="alt"><span>הפרטים נשארים אצל מאיר בלבד.</span><a href="#" target="_blank" rel="noopener" class="ld-wa">או ישר בוואטסאפ</a></div>'
+    + '<a href="#" class="ld-more" hidden>לכל הפרטים על השירות ←</a>'
+    + '<div class="ok" role="status">קיבלתי. מאיר חוזר אליך תוך יום עסקים.<br><a href="#" target="_blank" rel="noopener">או כתוב לי עכשיו בוואטסאפ</a></div>'
+    + '<div class="err" role="alert">השליחה לא עברה, והפרטים לא הגיעו. שלח אותם בוואטסאפ, בלחיצה אחת:<br><a href="#" target="_blank" rel="noopener">לשלוח בוואטסאפ</a></div>'
+    + '</form>';
+  document.body.appendChild(box);
+
+  var form = box.querySelector('form'), h = box.querySelector('#ld-h'), more = box.querySelector('.ld-more');
+  var ok = box.querySelector('.ok'), er = box.querySelector('.err'), waAlt = box.querySelector('.ld-wa');
+  var btn = form.querySelector('button[type="submit"]'), btnTxt = btn.innerHTML;
+  var product = '', lastFocus = null;
+  function v(n) { return (form.elements[n].value || '').trim(); }
+  function waMsg() {
+    var n = v('name'), g = v('goal');
+    return 'היי מאיר, ' + (n ? 'אני ' + n + '. ' : '') + 'ראיתי באתר: ' + product + '. ' + (g ? g : 'העסק שלי: ');
+  }
+  function ev(name, p) { try { if (window.gtag) gtag('event', name, p); } catch (_) {} }
+
+  function open(prod, href) {
+    product = prod; lastFocus = document.activeElement;
+    h.textContent = prod + ': להשאיר פרטים';
+    ok.classList.remove('show'); er.classList.remove('show'); btn.disabled = false; btn.innerHTML = btnTxt;
+    var here = href && href.replace(/#.*$/, '') === location.pathname;
+    if (href && href.charAt(0) === '/' && !here) { more.href = href; more.hidden = false; } else { more.hidden = true; }
+    box.classList.add('on'); document.documentElement.classList.add('ld-open');
+    setTimeout(function () { form.elements.name.focus(); }, 30);
+    ev('lead_modal_open', { product: prod, page: location.pathname });
+  }
+  function close() {
+    box.classList.remove('on'); document.documentElement.classList.remove('ld-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  window.openLead = open;
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-lead]');
+    if (!t || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    open(t.getAttribute('data-lead'), t.getAttribute('href'));
+  });
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  box.querySelector('.ld-x').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('on')) close(); });
+  waAlt.addEventListener('click', function () { this.href = WA_BASE + encodeURIComponent(waMsg()); });
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    ok.classList.remove('show'); er.classList.remove('show');
+    var data = { name: v('name'), phone: v('phone'), biz: '', goal: v('goal'), website: v('website'), product: product, source: location.pathname + (location.search || '') + ' (חלון פנייה)' };
+    if (!data.name) { alert('רק שם וטלפון, וחוזרים אליך.'); form.elements.name.focus(); return; }
+    if (!/^0\d{1,2}[- ]?\d{3}[- ]?\d{4}$/.test(data.phone)) { alert('מספר הטלפון לא נראה תקין.'); form.elements.phone.focus(); return; }
+    var wa = WA_BASE + encodeURIComponent(waMsg());
+    btn.disabled = true; btn.textContent = 'שולח…';
+    try {
+      var res = await fetch(LEADS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var j = await res.json();
+      if (!j || j.success !== true) throw new Error((j && j.error) || 'error');
+      ev('generate_lead', { method: 'modal', product: product, page: location.pathname });
+      try { if (window.fbq) fbq('track', 'Lead', { content_name: product }); } catch (_) {}
+      ok.querySelector('a').href = wa; ok.classList.add('show'); form.reset(); btn.textContent = 'נשלח';
+    } catch (err) {
+      btn.disabled = false; btn.innerHTML = btnTxt; er.querySelector('a').href = wa; er.classList.add('show');
+    }
+  });
+})();
