@@ -7,7 +7,7 @@
   var LEADS_URL = 'https://script.google.com/macros/s/AKfycbwYeWvF6HfrWjmJeVGk4srgwOFDBB7sRDx-_cNvwoZAN_U41es1r4AU2m26iiFBJfflcw/exec';
   var WA_BASE = 'https://wa.me/972546500795?text=';
   var css = ''
-    + '.ld{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(17,19,26,.55)}'
+    + '.ld{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(17,19,26,.55)}'
     + '.ld.on{display:flex}'
     + '.ld .form{width:100%;max-width:440px;max-height:calc(100dvh - 32px);overflow:auto}'
     + '.ld h2{font-family:var(--head);font-weight:800;font-size:1.35rem;line-height:1.2;letter-spacing:-.02em;color:var(--ink);padding-inline-end:40px}'
@@ -93,9 +93,9 @@
       if (!j || j.success !== true) throw new Error((j && j.error) || 'error');
       ev('generate_lead', { method: 'modal', product: product, page: location.pathname });
       try { if (window.fbq) fbq('track', 'Lead', { content_name: product }); } catch (_) {}
-      ok.querySelector('a').href = wa; ok.classList.add('show'); form.reset(); btn.textContent = 'נשלח';
+      ok.querySelector('a').href = wa; ok.classList.add('show'); form.reset(); btn.textContent = 'נשלח'; ok.scrollIntoView({ block: 'nearest' });
     } catch (err) {
-      btn.disabled = false; btn.innerHTML = btnTxt; er.querySelector('a').href = wa; er.classList.add('show');
+      btn.disabled = false; btn.innerHTML = btnTxt; er.querySelector('a').href = wa; er.classList.add('show'); er.scrollIntoView({ block: 'nearest' });
     }
   });
 })();
