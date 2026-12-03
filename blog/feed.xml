@@ -6,7 +6,91 @@
   <atom:link href="https://pro.ai-lab.co.il/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>מדריכים לבעלי עסקים: מה לאוטומט קודם, מה זה סוכן AI, איך עסק קטן מתחיל עם בינה מלאכותית, איך בוחרים הדרכה למנהלים, וכמה עולים אתר ובוט וואטסאפ.</description>
   <language>he</language>
-  <lastBuildDate>Wed, 25 Nov 2026 08:00:00 +0200</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 08:00:00 +0200</lastBuildDate>
+  <item>
+    <title>איך רואה חשבון אוסף מסמכים מלקוחות בוואטסאפ (2026), בלי שקבצים הולכים לאיבוד</title>
+    <link>https://pro.ai-lab.co.il/blog/accountant-collect-documents-whatsapp/</link>
+    <guid isPermaLink="true">https://pro.ai-lab.co.il/blog/accountant-collect-documents-whatsapp/</guid>
+    <pubDate>Thu, 03 Dec 2026 08:00:00 +0200</pubDate>
+    <description>איך משרד רואי חשבון אוסף חשבוניות, דפי בנק וטופסי 106 מלקוחות בוואטסאפ: מספר אחד למשרד, רשימה לכל לקוח, נוסחי בקשה ותזכורת, ומה לא מבקשים בשיחה.</description>
+  </item>
+  <item>
+    <title>בינה מלאכותית לשמאי מקרקעין (2026): 6 משימות שאפשר להעביר ל-AI, ומה נשאר אצלך</title>
+    <link>https://pro.ai-lab.co.il/blog/ai-for-real-estate-appraisers/</link>
+    <guid isPermaLink="true">https://pro.ai-lab.co.il/blog/ai-for-real-estate-appraisers/</guid>
+    <pubDate>Thu, 03 Dec 2026 08:00:00 +0200</pubDate>
+    <description>6 משימות ששמאי מקרקעין יכול להעביר ל-AI: נסח טאבו, היתר בנייה, עסקאות השוואה, פרקים תיאוריים, הצעת שכר טרחה ומיילים. איפה ה-AI טועה, ומה נשאר אצל השמאי.</description>
+  </item>
+  <item>
+    <title>טופס קבלה והצהרת בריאות דיגיטליים לקליניקה (2026): איך עושים את זה נכון</title>
+    <link>https://pro.ai-lab.co.il/blog/digital-intake-form-health-declaration-clinic/</link>
+    <guid isPermaLink="true">https://pro.ai-lab.co.il/blog/digital-intake-form-health-declaration-clinic/</guid>
+    <pubDate>Thu, 03 Dec 2026 08:00:00 +0200</pubDate>
+    <description>איך קליניקה עוברת לטופס קבלה ולהצהרת בריאות דיגיטליים: מה שואלים, איך שולחים לפני התור, למה לא ממלאים בתוך הוואטסאפ, ואיפה המידע נשמר.</description>
+  </item>
+  <item>
+    <title>הצעת מחיר, אישור עבודה ועדכון סטטוס בוואטסאפ למוסך (2026): איך עושים את זה נכון</title>
+    <link>https://pro.ai-lab.co.il/blog/garage-whatsapp-quotes-and-status/</link>
+    <guid isPermaLink="true">https://pro.ai-lab.co.il/blog/garage-whatsapp-quotes-and-status/</guid>
+    <pubDate>Thu, 03 Dec 2026 08:00:00 +0200</pubDate>
+    <description>איך מוסך שולח ללקוח הצעת מחיר, מקבל אישור עבודה בכתב, מודיע שהרכב מוכן ומזכיר טיפול וטסט בוואטסאפ. מה החוק דורש מהצעת מחיר, ונוסחי הודעות להעתקה.</description>
+  </item>
+  <item>
+    <title>איך יבואן עונה בוואטסאפ על שאלות מוצר, התקנה ואחריות, מתוך חוברות ההפעלה (2026)</title>
+    <link>https://pro.ai-lab.co.il/blog/importer-product-support-whatsapp/</link>
+    <guid isPermaLink="true">https://pro.ai-lab.co.il/blog/importer-product-support-whatsapp/</guid>
+    <pubDate>Thu, 03 Dec 2026 08:00:00 +0200</pubDate>
+    <description>איך יבואן עונה בוואטסאפ על שאלות מוצר, התקנה ואחריות מתוך חוברות ההפעלה והמפרטים: הכנת המסמכים, כללים לסוכן AI, ומה עובר לנציג אנושי.</description>
+  </item>
+  <item>
+    <title>איך משרד עורכי דין קולט לקוח חדש בלי טלפונים חוזרים (2026)</title>
+    <link>https://pro.ai-lab.co.il/blog/law-firm-client-intake-automation/</link>
+    <guid isPermaLink="true">https://pro.ai-lab.co.il/blog/law-firm-client-intake-automation/</guid>
+    <pubDate>Thu, 03 Dec 2026 08:00:00 +0200</pubDate>
+    <description>איך משרד עורכי דין קולט לקוח חדש בלי טלפונים חוזרים: טופס קליטה קצר, בדיקת ניגוד עניינים לפני הפרטים, רשימת מסמכים לפי סוג תיק, וכללי סודיות.</description>
+  </item>
+  <item>
+    <title>איך כותבים תיאור נכס ומודעה עם AI בלי לטעות בפרטים</title>
+    <link>https://pro.ai-lab.co.il/blog/property-listing-description-with-ai/</link>
+    <guid isPermaLink="true">https://pro.ai-lab.co.il/blog/property-listing-description-with-ai/</guid>
+    <pubDate>Thu, 03 Dec 2026 08:00:00 +0200</pubDate>
+    <description>איך מתווך כותב תיאור נכס ומודעה עם AI בלי טעויות: כרטיס עובדות, הוראה שמונעת המצאות, נוסח לכל ערוץ ובדיקה מול הכרטיס. כולל דוגמת הנחיה מוכנה.</description>
+  </item>
+  <item>
+    <title>שינויים ותוספות בשיפוץ: איך מאשרים בכתב בוואטסאפ, ומה חייב להופיע בהודעה</title>
+    <link>https://pro.ai-lab.co.il/blog/renovation-change-orders-whatsapp/</link>
+    <guid isPermaLink="true">https://pro.ai-lab.co.il/blog/renovation-change-orders-whatsapp/</guid>
+    <pubDate>Thu, 03 Dec 2026 08:00:00 +0200</pubDate>
+    <description>איך קבלן שיפוצים מנהל שינויים ותוספות מול לקוח: מה כותבים בהודעת אישור שינוי, נוסח להעתקה, טבלת מעקב, ואיך שומרים את האישור מהוואטסאפ.</description>
+  </item>
+  <item>
+    <title>איך מתאמים קריאות שירות ושולחים תזכורות בוואטסאפ, בלי לענות לטלפון באמצע עבודה</title>
+    <link>https://pro.ai-lab.co.il/blog/service-calls-scheduling-whatsapp/</link>
+    <guid isPermaLink="true">https://pro.ai-lab.co.il/blog/service-calls-scheduling-whatsapp/</guid>
+    <pubDate>Thu, 03 Dec 2026 08:00:00 +0200</pubDate>
+    <description>איך אינסטלטור או טכנאי מיזוג מתאם קריאות שירות ושולח תזכורות בוואטסאפ בלי לענות לטלפון באמצע עבודה: הודעה אוטומטית, שאלות מיון, חלונות הגעה ותזכורות.</description>
+  </item>
+  <item>
+    <title>פניות דיירים ותקלות בוואטסאפ: איך חברת ניהול בתים פותחת קריאה, משייכת לספק ומעדכנת את הדייר</title>
+    <link>https://pro.ai-lab.co.il/blog/tenant-requests-whatsapp-property-management/</link>
+    <guid isPermaLink="true">https://pro.ai-lab.co.il/blog/tenant-requests-whatsapp-property-management/</guid>
+    <pubDate>Thu, 03 Dec 2026 08:00:00 +0200</pubDate>
+    <description>איך חברת ניהול בתים מטפלת בפניות דיירים בוואטסאפ: מספר אחד לתקלות, פתיחת קריאה עם בניין ומיקום, שיוך לספק, ושלוש הודעות עדכון לדייר. כולל טבלאות.</description>
+  </item>
+  <item>
+    <title>איך יזם התחדשות עירונית עוקב אחרי חתימות דיירים ועונה לשאלות שלהם בצורה מסודרת</title>
+    <link>https://pro.ai-lab.co.il/blog/urban-renewal-tenant-signatures-tracking/</link>
+    <guid isPermaLink="true">https://pro.ai-lab.co.il/blog/urban-renewal-tenant-signatures-tracking/</guid>
+    <pubDate>Thu, 03 Dec 2026 08:00:00 +0200</pubDate>
+    <description>איך יזם התחדשות עירונית עוקב אחרי חתימות דיירים: שורה לכל דירה, סטטוסים ברורים, ספירה לכל בניין, שאלון דיירים ומסמך תשובות אחד לשאלות שחוזרות.</description>
+  </item>
+  <item>
+    <title>הצעת מחיר מהקלטה קולית לחשמלאי: איך זה עובד, צעד אחרי צעד</title>
+    <link>https://pro.ai-lab.co.il/blog/voice-note-price-quote-electrician/</link>
+    <guid isPermaLink="true">https://pro.ai-lab.co.il/blog/voice-note-price-quote-electrician/</guid>
+    <pubDate>Thu, 03 Dec 2026 08:00:00 +0200</pubDate>
+    <description>איך חשמלאי הופך הקלטה קולית מהשטח לטיוטת הצעת מחיר מסודרת: מה אומרים בהקלטה, איך מכינים מחירון, איפה התמלול טועה, ומה בודקים לפני ששולחים ללקוח.</description>
+  </item>
   <item>
     <title>כמה עולה סרטון תדמית לעסק ב-2026?</title>
     <link>https://pro.ai-lab.co.il/blog/video-for-business-cost/</link>

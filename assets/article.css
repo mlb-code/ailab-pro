@@ -1,0 +1,58 @@
+/* פריסת קריאה למאמרי הבלוג (03.12.2026): טור אחד צר, טקסט גדול, בלי כרטיס לכל פרק. נטען רק בדפי מאמר (main.art). */
+.art .phero.ahero{grid-template-columns:minmax(0,1fr);max-width:calc(820px + 2 * var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
+.art .ahero h1{max-width:none;font-size:clamp(1.75rem,3.4vw,2.7rem);line-height:1.14;letter-spacing:-.028em;margin-bottom:14px;text-wrap:balance}
+.art .ahero .crumbs{margin-bottom:0;padding-bottom:18px}
+.art .ahero .fine{margin-top:0;max-width:none;font-size:.92rem}
+.art .ch{max-width:calc(740px + 2 * var(--gutter));margin-inline:auto;padding-inline:var(--gutter);padding-block:14px}
+.art .ch-head{margin-bottom:12px;gap:0;max-width:none}
+.art .ch-head .n{display:none}
+.art .ch-head h2{font-size:clamp(1.4rem,2.3vw,1.75rem);line-height:1.22;letter-spacing:-.02em;padding-top:22px;border-top:1px solid var(--line);width:100%;scroll-margin-top:90px}
+.art .ch-head p{margin-top:8px}
+.art .prose{max-width:none;padding:0;border:0;border-radius:0;background:none}
+.art .prose p{font-size:1.1rem;line-height:1.8;color:var(--ink);margin-bottom:18px}
+.art .prose h3{font-size:1.16rem;margin:24px 0 6px;letter-spacing:-.01em}
+.art .prose li{font-size:1.08rem;line-height:1.75;color:var(--ink);margin-bottom:10px}
+.art .prose ul,.art .prose ol{margin:6px 0 20px}
+.art .tbl{background:var(--card)}
+.art .tbl table{font-size:1rem}
+.art .faq{max-width:none}
+.art .faq summary{font-size:1.05rem;min-height:56px;padding:14px 18px}
+.art .faq .a{font-size:1.05rem;line-height:1.75;padding:0 18px 18px;max-width:none}
+.art .spec{max-width:none}
+.art .aintro{padding-top:22px}
+.art .alead{font-size:clamp(1.14rem,1.5vw,1.26rem);line-height:1.75;color:var(--ink);font-weight:500;margin:0}
+.art .tldr{margin-top:22px;padding:18px 20px;border-radius:18px;background:var(--blue-soft)}
+.art .tldr h2,.art .toc h2{font-size:.86rem;letter-spacing:.06em;color:var(--blue);margin:0 0 10px;font-family:var(--head);font-weight:800}
+.art .tldr li{position:relative;padding-inline-start:20px;margin-bottom:8px;font-size:1.04rem;line-height:1.65;color:var(--ink)}
+.art .tldr li:last-child{margin-bottom:0}
+.art .tldr li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.art .toc{margin-top:16px;padding:16px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.art .toc ol{display:grid;gap:2px;counter-reset:t}
+.art .toc li{counter-increment:t}
+.art .toc a{display:flex;gap:10px;align-items:baseline;min-height:36px;padding:5px 0;font-size:1rem;line-height:1.45;color:var(--ink);font-weight:500;text-decoration:none}
+.art .toc a::before{content:counter(t);flex:none;min-width:1.4em;color:var(--blue);font-family:var(--head);font-weight:800;font-size:.9rem}
+.art .toc a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.art .abox{max-width:calc(740px + 2 * var(--gutter))}
+@media (max-width:760px){
+  .art .ch{padding-block:10px}
+  .art .prose p{font-size:1.06rem;line-height:1.75}
+  .art .prose li{font-size:1.04rem}
+  .art .ch-head h2{padding-top:18px}
+  .art .tbl table{font-size:.95rem}
+}
+.art .ahero>div:first-child{min-height:0;padding:clamp(22px,3vw,36px) clamp(20px,3.4vw,44px)}
+.art .ch-head>div{width:100%}
+/* בטלפון: כל שורה בטבלה הופכת לכרטיס קטן, בלי גלילה לצדדים. שם העמודה מופיע מעל כל ערך (data-label מהמחולל). */
+@media (max-width:760px){
+  .art .tbl{overflow:visible;border:0;border-radius:0;background:none;margin:8px 0 20px}
+  .art .tbl table{min-width:0;display:block;font-size:1rem}
+  .art .tbl thead{display:none}
+  .art .tbl tbody{display:grid;gap:10px}
+  .art .tbl tr{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+  .art .tbl td{display:block;padding:0;border:0;line-height:1.6;color:var(--ink)}
+  .art .tbl td+td{margin-top:10px}
+  .art .tbl td:first-child{font-family:var(--head);font-weight:800;font-size:1.08rem;letter-spacing:-.01em}
+  .art .tbl td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-size:.8rem;font-weight:700;color:var(--blue);margin-bottom:1px}
+  .art .tbl-hint{display:none}
+}
+@media (max-width:760px){.art .prose .tbl::before{display:none}}

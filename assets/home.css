@@ -351,3 +351,9 @@ html.static .typing i{animation:none}
   .cl-grid li:nth-child(n+6){grid-column:span 5}
   .cl-grid img{height:calc(var(--h,34px) * .36)}
 }
+
+/* למי זה מתאים: קישורים לדפי הענף (03.12.2026). הרשימה מוזרקת מהמחולל בין <!--FOR:START--> ל-<!--FOR:END-->. */
+.forwho{display:flex;flex-wrap:wrap;gap:10px}
+.forwho a{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border:1.5px solid var(--line-2);border-radius:999px;background:var(--card);font-weight:600;font-size:.98rem;color:var(--ink);transition:background .2s,border-color .2s,color .2s}
+.forwho a:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.forwho a.all{background:var(--blue-soft);border-color:transparent;color:var(--blue)}
