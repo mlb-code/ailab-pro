@@ -336,18 +336,18 @@ html.static .typing i{animation:none}
 }
 
 /* רשת לקוחות, 13 לוגואים (29.11.2026): כל לוגו בתא אחד. במחשב 7 ואז 6, בטלפון 5 ואז 4 ו-4. השורות מלאות כי התאים בשורה הקצרה רחבים מעט. */
-.cl-grid{grid-template-columns:repeat(42,minmax(0,1fr))}
-.cl-grid li{grid-column:span 6;height:84px;padding:0 12px}
+.cl-grid{grid-template-columns:repeat(56,minmax(0,1fr))}
+.cl-grid li{grid-column:span 7;height:84px;padding:0 12px}
+.cl-grid li:nth-child(n+9){grid-column:span 8}
 .cl-grid img{height:calc(var(--h,34px) * .62);max-width:80%}
 @media (max-width:1020px){
-  .cl-grid{grid-template-columns:repeat(42,minmax(0,1fr))}
+  .cl-grid{grid-template-columns:repeat(56,minmax(0,1fr))}
   .cl-grid li{height:64px;padding:0 8px}
   .cl-grid img{height:calc(var(--h,34px) * .46)}
 }
 @media (max-width:760px){
   .cl-grid{grid-template-columns:repeat(20,minmax(0,1fr))}
-  .cl-grid li{grid-column:span 4;height:52px;padding:0 5px}
-  .cl-grid li:nth-child(n+11){grid-column:span 5}
+  .cl-grid li,.cl-grid li:nth-child(n+9){grid-column:span 4;height:52px;padding:0 5px}
   .cl-grid img{height:calc(var(--h,34px) * .36)}
 }
 
