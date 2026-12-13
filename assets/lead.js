@@ -83,7 +83,8 @@
     ok.classList.remove('show'); er.classList.remove('show');
     var data = { name: v('name'), phone: v('phone'), biz: '', goal: v('goal'), website: v('website'), product: product, source: location.pathname + (location.search || '') + ' (חלון פנייה)' };
     if (!data.name) { alert('רק שם וטלפון, וחוזרים אליך.'); form.elements.name.focus(); return; }
-    if (!/^0\d{1,2}[- ]?\d{3}[- ]?\d{4}$/.test(data.phone)) { alert('מספר הטלפון לא נראה תקין.'); form.elements.phone.focus(); return; }
+    var ph = data.phone.replace(/[\s().-]/g, '').replace(/^(\+|00)?972/, '0');  // 13.12.2026: גם +972 / 972 / 00972 ורווחים
+    if (!/^0(5\d{8}|7\d{8}|[23489]\d{7})$/.test(ph)) { alert('מספר הטלפון לא נראה תקין.'); form.elements.phone.focus(); return; }
     var wa = WA_BASE + encodeURIComponent(waMsg());
     btn.disabled = true; btn.textContent = 'שולח…';
     try {

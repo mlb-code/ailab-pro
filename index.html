@@ -362,10 +362,12 @@ async function submitLead(e) {
   const form = e.target, ok = document.getElementById('formOk'), btn = form.querySelector('button[type="submit"]'), orig = btn.innerHTML;
   const v = id => (document.getElementById(id).value || '').trim();
   const data = { name: v('name'), biz: v('biz'), phone: v('phone'), goal: v('goal'), website: v('website'),
-    product: (window.PROD && window.PROD[document.documentElement.getAttribute('data-product')] || {}).name || '',
+    product: '', // 13.12.2026: בדף הבית הגולש לא בוחר מוצר, ולכן לא שולחים "סוכן AI" כברירת מחדל
     source: 'pro.ai-lab.co.il' + (location.search || '') };
   if (!data.name) { alert('רק שם וטלפון, ואני חוזר אליך.'); document.getElementById('name').focus(); return false; }
-  if (!/^0\d{1,2}[- ]?\d{3}[- ]?\d{4}$/.test(data.phone)) { alert('מספר הטלפון לא נראה תקין.'); document.getElementById('phone').focus(); return false; }
+  // 13.12.2026: מקבלים גם +972 / 972 / 00972 ורווחים; בודקים על הספרות בלבד (9 או 10 ספרות שמתחילות ב-0)
+  const ph = data.phone.replace(/[\s().-]/g, '').replace(/^(\+|00)?972/, '0');
+  if (!/^0(5\d{8}|7\d{8}|[23489]\d{7})$/.test(ph)) { alert('מספר הטלפון לא נראה תקין.'); document.getElementById('phone').focus(); return false; }
   if (!LEADS_URL) { leadWhatsApp(); return false; }
   btn.disabled = true; btn.textContent = 'שולח…';
   const er = document.getElementById('formErr'); ok.classList.remove('show'); er.classList.remove('show');

@@ -126,7 +126,7 @@ document.getElementById('formWa').addEventListener('click',function(){this.href=
 async function submitLead(e){e.preventDefault();const form=e.target,ok=document.getElementById('formOk'),er=document.getElementById('formErr'),btn=form.querySelector('button[type="submit"]'),orig=btn.innerHTML;const v=id=>(document.getElementById(id).value||'').trim();
 ok.classList.remove('show');er.classList.remove('show');
 const data={name:v('name'),biz:v('biz'),phone:v('phone'),goal:'',website:v('website'),product:PRODUCT,source:location.pathname+(location.search||'')};
-if(!data.name){alert('רק שם וטלפון, ואני חוזר אליך.');return false}if(!/^0\d{1,2}[- ]?\d{3}[- ]?\d{4}$/.test(data.phone)){alert('מספר הטלפון לא נראה תקין.');return false}
+if(!data.name){alert('רק שם וטלפון, ואני חוזר אליך.');return false}const ph=data.phone.replace(/[\s().-]/g,'').replace(/^(\+|00)?972/,'0');if(!/^0(5\d{8}|7\d{8}|[23489]\d{7})$/.test(ph)){alert('מספר הטלפון לא נראה תקין.');return false}
 const wa=WA_BASE+encodeURIComponent(waMsg());btn.disabled=true;btn.textContent='שולח…';
 try{const res=await fetch(LEADS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});if(!res.ok)throw new Error('HTTP '+res.status);const j=await res.json();if(!j||j.success!==true)throw new Error((j&&j.error)||'שגיאה');
 if(window.gtag)gtag('event','generate_lead',{method:'form',product:PRODUCT,page:location.pathname});if(window.fbq)fbq('track','Lead',{content_name:PRODUCT});ok.querySelector('a').href=wa;ok.classList.add('show');form.reset();btn.textContent='נשלח';setTimeout(()=>{btn.disabled=false;btn.innerHTML=orig},4000)}
