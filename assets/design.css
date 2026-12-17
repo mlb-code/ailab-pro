@@ -55,7 +55,7 @@ p{color:var(--fg-2);text-wrap:pretty}
 .btn.link:hover{text-decoration-thickness:3px;transform:none}
 /* ---------- nav ---------- */
 .nav{position:sticky;top:0;z-index:800;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .25s}
-@supports (backdrop-filter:blur(1px)){.nav{background:rgba(247,246,242,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
+@supports (backdrop-filter:blur(1px)){.nav{background:rgba(247,246,242,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
 .nav.scrolled{border-bottom-color:var(--line)}
 .logo{display:inline-flex;align-items:center;gap:9px;direction:ltr;font-family:var(--head);font-weight:800;font-size:1.3rem;letter-spacing:-.035em;color:var(--ink)}
 .logo .gem{width:30px;height:30px}
