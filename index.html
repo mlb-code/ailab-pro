@@ -435,6 +435,13 @@ document.getElementById('formWa').addEventListener('click', function () { this.h
   });
   box.classList.add('on'); pick(0);
 })();
+// לוגו שנכשל בטעינה: ניסיון נוסף אחד
+document.querySelectorAll('.cl-grid img').forEach(im => {
+  let tried = false;
+  const again = () => { if (tried) return; tried = true; setTimeout(() => { im.src = im.getAttribute('src').split('?')[0] + '?r=1'; }, 1200); };
+  im.addEventListener('error', again);
+  if (im.complete && im.getAttribute('src') && !im.naturalWidth && im.loading !== 'lazy') again();
+});
 </script>
 </body>
 </html>
