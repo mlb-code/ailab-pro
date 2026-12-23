@@ -335,20 +335,21 @@ html.static .typing i{animation:none}
   .spec b{font-size:1.2rem}
 }
 
-/* רשת לקוחות, 17 לוגואים (23.12.2026): במחשב 9 ועוד 8, בטלפון שלוש שורות של 4 ושורה של 5. */
-.cl-grid{grid-template-columns:repeat(72,minmax(0,1fr))}
-.cl-grid li{grid-column:span 8;height:84px;padding:0 12px}
-.cl-grid li:nth-child(n+10){grid-column:span 9}
-.cl-grid img{height:calc(var(--h,34px) * .62);max-width:80%}
+/* רשת לקוחות, 17 לוגואים גדולים (23.12.2026): במחשב 6, 6 ו-5; בטלפון חמש שורות של 3 ושורה של 2. */
+.cl-grid{grid-template-columns:repeat(30,minmax(0,1fr))}
+.cl-grid li{grid-column:span 5;height:112px;padding:0 14px}
+.cl-grid li:nth-child(n+13){grid-column:span 6}
+.cl-grid img{height:calc(var(--h,34px) * .9);max-width:84%;max-height:74%}
 @media (max-width:1020px){
-  .cl-grid li{height:64px;padding:0 8px}
-  .cl-grid img{height:calc(var(--h,34px) * .46)}
+  .cl-grid li{height:92px;padding:0 10px}
+  .cl-grid img{height:calc(var(--h,34px) * .68)}
 }
 @media (max-width:760px){
-  .cl-grid{grid-template-columns:repeat(20,minmax(0,1fr))}
-  .cl-grid li,.cl-grid li:nth-child(n+10){grid-column:span 5;height:52px;padding:0 5px}
-  .cl-grid li:nth-child(n+13){grid-column:span 4}
-  .cl-grid img{height:calc(var(--h,34px) * .36)}
+  .cl-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cl-grid li,.cl-grid li:nth-child(n+13){grid-column:span 2;height:72px;padding:0 6px}
+  .cl-grid li:nth-child(n+16){grid-column:span 3}
+  .cl-grid img{height:calc(var(--h,34px) * .52);max-width:86%}
+}
 }
 }
 
