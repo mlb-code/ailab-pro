@@ -242,3 +242,20 @@ p b,li b{color:var(--fg);font-weight:700}
 /* מאמרים: באריחי מפרט הכותרת היא לפעמים ביטוי ארוך ולא מספר, לכן קטנה יותר */
 main:has(.crumbs a[href="/blog/"]) .spec b{font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.15;letter-spacing:-.02em;overflow-wrap:break-word}
 @media (max-width:760px){main:has(.crumbs a[href="/blog/"]) .spec b{font-size:1.05rem}}
+
+/* 24.12.2026: גרסת מודעה של ראש דף ההטמעה (utm_content=p13..p16): התרחיש מהמודעה במקום תיבת ההצעה. */
+.phero .adx{display:grid;gap:8px;max-width:560px;margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.1)}
+.phero .adx p{font-size:.98rem;line-height:1.45;color:var(--fg-2)}
+.phero .adx b{color:#fff;font-weight:700}
+.phero .adx-after{padding:10px 12px;border-radius:14px;background:var(--sun);color:var(--ink)!important;font-weight:500}
+.phero .adx-after b{color:var(--ink)}
+.phero .adx-who{font-size:.9rem!important}
+@media (max-width:760px){
+  .phero.adv .crumbs{display:none}
+  .phero.adv h1{font-size:1.85rem;line-height:1.08;margin-bottom:10px}
+  .phero.adv .lead{font-size:.98rem;line-height:1.45}
+  .phero.adv .adx{margin-top:12px;padding:12px 14px}
+  .phero.adv .adx p{font-size:.94rem}
+  .phero.adv .ctas{margin-top:12px}
+  .phero.adv .ctas .btn.acc{width:100%}
+}

@@ -31,7 +31,7 @@
     + '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden">'
     + '<div class="field"><label for="ld-name">שם</label><input type="text" id="ld-name" name="name" placeholder="איך קוראים לך?" required autocomplete="name"></div>'
     + '<div class="field"><label for="ld-phone">טלפון (וואטסאפ)</label><input type="tel" id="ld-phone" name="phone" placeholder="050-0000000" required autocomplete="tel"></div>'
-    + '<div class="field"><label for="ld-goal">מה העסק, ומה צריך? (לא חובה)</label><textarea id="ld-goal" name="goal" placeholder="למשל: קליניקה, רוצה אתר עם קביעת תורים"></textarea></div>'
+    + '<div class="field"><label for="ld-goal">מה העסק, ומה צריך? (לא חובה)</label><textarea id="ld-goal" name="goal" placeholder="' + String(window.LD_EXAMPLE || 'למשל: קליניקה, רוצה אתר עם קביעת תורים').replace(/[<>"&]/g, '') + '"></textarea></div>'
     + '<button type="submit" class="btn acc">לקבל מידע נוסף ←</button>'
     + '<div class="alt"><span>הפרטים נשארים אצל מאיר בלבד.</span><a href="#" target="_blank" rel="noopener" class="ld-wa">או ישר בוואטסאפ</a></div>'
     + '<a href="#" class="ld-more" hidden>לכל הפרטים על השירות ←</a>'
