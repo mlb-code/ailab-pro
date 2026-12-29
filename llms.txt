@@ -90,3 +90,4 @@
 ## קשור
 - AI Lab לילדים ונוער: https://ai-lab.co.il
 - news.ailab, חדשות AI בעברית שסוכני AI כותבים ובודקים, כל טענה עם מקור: https://news.ai-lab.co.il
+- English version of this site (same content, translated): https://pro.ai-lab.co.il/en/
