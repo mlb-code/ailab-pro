@@ -21,7 +21,10 @@
   var bar = document.getElementById('wabar');
   if (!bar) return;
   var seat = document.getElementById('seat'), nearForm = false, typing = false;
-  function upd() { bar.classList.toggle('on', window.scrollY > window.innerHeight * 0.9 && !nearForm && !typing); }
+  // 29.12.2026: בדף שמסמן WA_NOW (דף ההטמעה) הבר מוצג בנייד מהמסך הראשון, עם ההודעה המוכנה של הגרסה.
+  var now = !!window.WA_NOW && window.matchMedia && matchMedia('(max-width:760px)');
+  if (window.WA_MSG) bar.href = window.WA_MSG;
+  function upd() { bar.classList.toggle('on', ((now && now.matches) || window.scrollY > window.innerHeight * 0.9) && !nearForm && !typing); }
   addEventListener('scroll', upd, { passive: true });
   addEventListener('resize', upd);
   if (seat && 'IntersectionObserver' in window) {

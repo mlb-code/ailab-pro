@@ -365,7 +365,7 @@ window.REDUCE = window.STATIC || matchMedia('(prefers-reduced-motion: reduce)').
 
   // ---- מדידה: אירועי GA4 ----
   const ev = (name, params) => { if (window.gtag) gtag('event', name, params || {}); };
-  $$('a[href*="wa.me"]').forEach(a => a.addEventListener('click', () => ev('whatsapp_click', Object.assign({ location: a.closest('section,header,nav,footer')?.id || a.closest('header,nav,footer')?.className || 'page' }, a.dataset.label ? { label: a.dataset.label } : {}))));
+  $$('a[href*="wa.me"]').forEach(a => a.addEventListener('click', () => ev('whatsapp_click', Object.assign({ page: location.pathname, section: a.dataset.cta || a.closest('section,header,nav,footer')?.id || a.closest('header,nav,footer')?.className || 'page', location: a.closest('section,header,nav,footer')?.id || a.closest('header,nav,footer')?.className || 'page' }, a.dataset.label ? { label: a.dataset.label } : {}))));
   $$('a[href="#seat"]').forEach(a => a.addEventListener('click', () => ev('cta_click', { cta_section: 'to_form', cta_label: a.textContent.trim(), location: a.closest('section,header,nav')?.id || 'nav' })));
   let calcSent = false; rl.addEventListener('input', () => { if (!calcSent) { calcSent = true; ev('calculator_use', {}); } });
   $$('#menu li').forEach(li => li.addEventListener('click', () => ev('menu_open', { product: li.dataset.k })));

@@ -388,7 +388,7 @@ function track(name, extra) { try { if (window.gtag) gtag('event', name, Object.
 document.addEventListener('click', function (e) {
   const t = e.target.closest && e.target.closest('a[href^="tel:"],a[href*="wa.me/972546500795"]'); if (!t) return;
   if (t.matches('a[href^="tel:"]')) track('call_click', { label: t.dataset.call || 'footer' });
-  else track('whatsapp_click', { label: t.dataset.cta || '', product: 'install-video', demo_product: PRODUCT });
+  else track('whatsapp_click', { section: t.dataset.cta || 'page', label: t.dataset.cta || '', product: 'install-video', demo_product: PRODUCT });
 }, true);
 </script>
 </main>

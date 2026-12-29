@@ -228,7 +228,7 @@ const MAX_TURNS = 20;
 // === מדידה: whatsapp_click ב-GA4 (Contact בפיקסל + cta_click מגיעים מ-/assets/wa.js) ===
 document.addEventListener('click', function (e) {
   const a = e.target.closest && e.target.closest('a[href*="wa.me/972546500795"]'); if (!a) return;
-  try { if (window.gtag) gtag('event', 'whatsapp_click', { page: location.pathname, label: a.dataset.cta || '', product: 'wa-dayarim' }); } catch (_) {}
+  try { if (window.gtag) gtag('event', 'whatsapp_click', { page: location.pathname, section: a.dataset.cta || 'page', label: a.dataset.cta || '', product: 'wa-dayarim' }); } catch (_) {}
 }, true);
 </script>
 </main>

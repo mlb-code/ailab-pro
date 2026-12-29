@@ -142,7 +142,8 @@ const wa=WA_BASE+encodeURIComponent(waMsg());btn.disabled=true;btn.textContent='
 try{const res=await fetch(LEADS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});if(!res.ok)throw new Error('HTTP '+res.status);const j=await res.json();if(!j||j.success!==true)throw new Error((j&&j.error)||'שגיאה');
 if(window.gtag)gtag('event','generate_lead',{method:'form',product:PRODUCT,page:location.pathname});if(window.fbq)fbq('track','Lead',{content_name:PRODUCT});ok.querySelector('a').href=wa;ok.classList.add('show');form.reset();btn.textContent='נשלח';setTimeout(()=>{btn.disabled=false;btn.innerHTML=orig},4000)}
 catch(err){btn.disabled=false;btn.innerHTML=orig;er.querySelector('a').href=wa;er.classList.add('show')}return false}
-document.querySelectorAll('a[href*="wa.me"]').forEach(a=>a.addEventListener('click',()=>{if(!window.gtag)return;const p={page:location.pathname};if(a.dataset.label){p.label=a.dataset.label;p.product=a.dataset.product||''}gtag('event','whatsapp_click',p)}));
+// 29.12.2026: האזנה על המסמך כולו, כדי שגם הבר התחתון (שנוצר אחרי הסקריפט הזה) יישלח, ועם section.
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(!a||!window.gtag)return;const s=a.closest('section[id],header,nav,footer,form');const p={page:location.pathname,section:a.dataset.cta||(s&&(s.id||s.tagName.toLowerCase()))||'page',transport_type:'beacon'};if(a.dataset.label){p.label=a.dataset.label;p.product=a.dataset.product||''}gtag('event','whatsapp_click',p)},true);
 document.querySelectorAll('a[href="#seat"]').forEach(a=>a.addEventListener('click',()=>{if(window.gtag)gtag('event','cta_click',{cta_section:'to_form',cta_label:a.textContent.trim(),page:location.pathname})}));
 </script>
 </main>

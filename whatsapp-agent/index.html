@@ -269,7 +269,7 @@ const MAX_TURNS = 20;
 document.addEventListener('click', function (e) {
   const a = e.target.closest && e.target.closest('a[href*="wa.me/972546500795"]'); if (!a) return;
   try { if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-18061574299/YjCYCLOzg7odEJuBt6RD', value: 0, currency: 'ILS', transport_type: 'beacon' }); } catch (_) {}
-  try { if (window.gtag) gtag('event', 'whatsapp_click', { page: location.pathname, label: a.dataset.cta || '', product: 'wa-agent' }); } catch (_) {}
+  try { if (window.gtag) gtag('event', 'whatsapp_click', { page: location.pathname, section: a.dataset.cta || 'page', label: a.dataset.cta || '', product: 'wa-agent' }); } catch (_) {}
 }, true);
 document.querySelectorAll('a[href="#demo"]').forEach(a => a.addEventListener('click', () => { if (window.gtag) gtag('event', 'cta_click', { cta_section: 'to_demo', cta_label: a.textContent.trim(), page: location.pathname }); }));
 </script>
