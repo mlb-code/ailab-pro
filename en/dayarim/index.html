@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Heebo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/design.css">
   <link rel="stylesheet" href="/assets/page.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://pro.ai-lab.co.il/#org", "name": "AI Lab Pro", "url": "https://pro.ai-lab.co.il", "logo": "https://pro.ai-lab.co.il/gem.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AI Lab Pro", "item": "https://pro.ai-lab.co.il/en/"}, {"@type": "ListItem", "position": 2, "name": "WhatsApp agent", "item": "https://pro.ai-lab.co.il/en/whatsapp-agent/"}, {"@type": "ListItem", "position": 3, "name": "Agent for urban renewal residents", "item": "https://pro.ai-lab.co.il/en/dayarim/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["Organization", "ProfessionalService"], "@id": "https://pro.ai-lab.co.il/#org", "name": "AI Lab Pro", "url": "https://pro.ai-lab.co.il", "logo": "https://pro.ai-lab.co.il/gem.png", "founder": {"@type": "Person", "@id": "https://pro.ai-lab.co.il/#meir", "name": "Meir Lavi", "url": "https://pro.ai-lab.co.il/en/about/", "sameAs": ["https://www.linkedin.com/in/meirlavi"]}, "parentOrganization": {"@type": "Organization", "name": "AI Lab", "url": "https://ai-lab.co.il"}, "telephone": "+972-54-650-0795", "email": "meir@ai-lab.co.il", "areaServed": "IL", "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": "+972-54-650-0795", "email": "meir@ai-lab.co.il", "url": "https://wa.me/972546500795", "availableLanguage": ["he", "en"], "areaServed": "IL"}, "description": "AI implementation for businesses, AI agents, automations, internal systems and business apps. Built with Claude.", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "AI Lab Pro services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI implementation for your business", "url": "https://pro.ai-lab.co.il/en/implementation/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI agent", "url": "https://pro.ai-lab.co.il/en/agent/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "WhatsApp agent", "url": "https://pro.ai-lab.co.il/en/whatsapp-agent/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Automation", "url": "https://pro.ai-lab.co.il/en/automation/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Business website", "url": "https://pro.ai-lab.co.il/en/website/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Video creation", "url": "https://pro.ai-lab.co.il/en/video/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Internal system", "url": "https://pro.ai-lab.co.il/en/system/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "App", "url": "https://pro.ai-lab.co.il/en/app/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI mapping", "url": "https://pro.ai-lab.co.il/en/mapping/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI training for businesses", "url": "https://pro.ai-lab.co.il/en/training/"}}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AI Lab Pro", "item": "https://pro.ai-lab.co.il/en/"}, {"@type": "ListItem", "position": 2, "name": "WhatsApp agent", "item": "https://pro.ai-lab.co.il/en/whatsapp-agent/"}, {"@type": "ListItem", "position": 3, "name": "Agent for urban renewal residents", "item": "https://pro.ai-lab.co.il/en/dayarim/"}]}]}</script>
 <style>
 /* ===== סוכן לדיירי התחדשות עירונית (24.11.2026): הדגמה מעל הקיפול. הצ'אט והכרטיסים באותו עיצוב של /whatsapp-agent/ ===== */
 :root{--wa:#00A884;--wa-d:#075E54}
@@ -132,13 +132,14 @@
 </style>
 <!--lang:head--><link rel="stylesheet" href="/assets/en.css"><link rel="alternate" hreflang="he" href="https://pro.ai-lab.co.il/dayarim/"><link rel="alternate" hreflang="en" href="https://pro.ai-lab.co.il/en/dayarim/"><link rel="alternate" hreflang="x-default" href="https://pro.ai-lab.co.il/dayarim/"><style id="lang-css">.nav .right a.lang{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border:1px solid var(--line,#d9d6cc);border-radius:999px;font-size:.82rem;font-weight:600;letter-spacing:.01em;color:var(--fg-2,#444);white-space:nowrap;flex:none;transition:border-color .2s,color .2s}.nav .right a.lang:hover,.nav .right a.lang:focus-visible{border-color:var(--blue,#2b4bff);color:var(--blue,#2b4bff)}@media(max-width:440px){.nav .right a.lang{padding:0 10px;font-size:.78rem}.nav .right{gap:10px}.nav .right a[href*="wa.me"]:not(.cta){display:none}}</style><!--/lang:head--></head>
 <body class="wa2">
+<a href="#main" class="skip">Skip to content</a>
 <header class="nav">
   <a href="/en/" class="logo"><img src="/gem.png" class="gem" alt="">AI Lab <small>PRO</small></a>
-  <div class="right">
+  <div class="right" role="navigation" aria-label="Main navigation">
     <a href="/en/#build">What I build</a> <a href="/en/whatsapp-agent/">WhatsApp agent</a> <a href="/en/work/">Projects</a> <a href="/en/about/">Who builds it</a> <!--lang:sw--><a class="lang keep" href="/dayarim/" hreflang="he" lang="he" data-cta="lang">עברית</a><!--/lang:sw--><a href="https://wa.me/972546500795?text=Hi%20Meir%2C%20I%20saw%20the%20demo%20of%20the%20WhatsApp%20agent%20for%20residents%20and%20I%27d%20like%20to%20hear%20more.%20Our%20project%3A%20____" target="_blank" rel="noopener" class="cta" data-cta="nav" data-product="wa-dayarim">Talk to Meir</a>
   </div>
 </header>
-<main>
+<main id="main">
 <section class="dy" id="demo">
   <div class="txt">
     <div class="pill"><i></i>Live demo. The agent really answers.</div>
@@ -182,7 +183,7 @@
   <div class="ctas">
     <a href="https://wa.me/972546500795?text=Hi%20Meir%2C%20I%20saw%20the%20demo%20of%20the%20WhatsApp%20agent%20for%20residents%20and%20I%27d%20like%20to%20hear%20more.%20Our%20project%3A%20____" target="_blank" rel="noopener" class="btn dark" data-cta="final" data-product="wa-dayarim">Message Meir on WhatsApp →</a>
   </div>
-  <p class="alt2">Or by phone: <a href="tel:054-6500795" class="num">054-6500795</a> · <a href="/en/whatsapp-agent/">WhatsApp agent for business</a></p>
+  <p class="alt2">Or by phone: <a href="tel:+972546500795" class="num">054-6500795</a> · <a href="/en/whatsapp-agent/">WhatsApp agent for business</a></p>
 </section>
 <script>
 // === הדגמה חיה: POST /demo עם scenario=dayarim על שירות סוכן הוואטסאפ ב-Railway (wa/demo.py). מקומי: השירות על 8080. ===
@@ -243,7 +244,7 @@ document.addEventListener('click', function (e) {
     <div class="foot-brand"><div class="brand"><img src="/gem.png" class="gem" alt="" width="34" height="34" loading="lazy">AI Lab <small>PRO</small></div><p>AI agents, automations, systems and apps for businesses. Meir Lavi, built with Claude.</p></div>
     <nav class="foot-col foot-prod" aria-label="What I build"><h4>What I build</h4><div class="two"><a href="/en/agent/">AI agent</a><a href="/en/whatsapp-agent/">WhatsApp agent</a><a href="/en/automation/">Automation in 14 days</a><a href="/en/website/">Business website</a><a href="/en/video/">Video creation</a><a href="/en/system/">Internal system</a><a href="/en/app/">App</a><a href="/en/mapping/">AI mapping</a><a href="/en/training/">AI training for businesses</a></div></nav>
     <nav class="foot-col" aria-label="AI Lab Pro"><h4>AI Lab Pro</h4><a href="/en/pricing/">How it works</a><a href="/en/work/">Projects</a><a href="/en/about/">Who builds it</a><a href="/en/blog/">Blog</a><a href="/start/">Questionnaire for your process</a></nav>
-    <div class="foot-col"><h4>Contact</h4><a href="https://wa.me/972546500795?text=Hi%20Meir%2C%20my%20business%3A%20" target="_blank" rel="noopener">WhatsApp</a><a href="tel:054-6500795" dir="ltr">054-6500795</a><a href="mailto:meir@ai-lab.co.il">meir@ai-lab.co.il</a><a href="https://www.linkedin.com/in/meirlavi" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="foot-col"><h4>Contact</h4><a href="https://wa.me/972546500795?text=Hi%20Meir%2C%20my%20business%3A%20" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+972546500795" dir="ltr">054-6500795</a><a href="mailto:meir@ai-lab.co.il">meir@ai-lab.co.il</a><a href="https://www.linkedin.com/in/meirlavi" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
   <div class="foot-b"><div>© 2026 AI Lab · Meir Lavi · Licensed business (VAT registered) · <a href="/en/accessibility/">Accessibility statement</a></div></div>
 </footer>

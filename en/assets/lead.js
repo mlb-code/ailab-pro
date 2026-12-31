@@ -32,6 +32,7 @@
     + '<div class="field"><label for="ld-name">Name</label><input type="text" id="ld-name" name="name" placeholder="What\'s your name?" required autocomplete="name"></div>'
     + '<div class="field"><label for="ld-phone">Phone (WhatsApp)</label><input type="tel" id="ld-phone" name="phone" placeholder="050-0000000" required autocomplete="tel"></div>'
     + '<div class="field"><label for="ld-goal">What\'s the business, and what do you need? (optional)</label><textarea id="ld-goal" name="goal" placeholder="' + String(window.LD_EXAMPLE || 'For example: a clinic, want a website with appointment booking').replace(/[<>"&]/g, '') + '"></textarea></div>'
+    + '<div class="err ld-val" id="ld-val" role="alert"></div>'
     + '<button type="submit" class="btn acc">Get more information →</button>'
     + '<div class="alt"><span>Your details stay with Meir only.</span><a href="#" target="_blank" rel="noopener" class="ld-wa">Or go straight to WhatsApp</a></div>'
     + '<a href="#" class="ld-more" hidden>All the details about the service →</a>'
@@ -41,7 +42,8 @@
   document.body.appendChild(box);
 
   var form = box.querySelector('form'), h = box.querySelector('#ld-h'), more = box.querySelector('.ld-more');
-  var ok = box.querySelector('.ok'), er = box.querySelector('.err'), waAlt = box.querySelector('.ld-wa');
+  var ok = box.querySelector('.ok'), er = box.querySelector('.err:not(.ld-val)'), waAlt = box.querySelector('.ld-wa');
+  var val = box.querySelector('.ld-val');
   var btn = form.querySelector('button[type="submit"]'), btnTxt = btn.innerHTML;
   var product = '', lastFocus = null;
   function v(n) { return (form.elements[n].value || '').trim(); }
@@ -49,12 +51,23 @@
     var n = v('name'), g = v('goal');
     return 'Hi Meir, ' + (n ? 'I\'m ' + n + '. ' : '') + 'I saw on the site: ' + product + '. ' + (g ? g : 'My business: ');
   }
+  // 31.12.2026: הודעת בדיקה בתוך החלון (role="alert") במקום alert()
+  function invalid(field, msg) {
+    var el = form.elements[field];
+    val.textContent = msg; val.classList.add('show');
+    el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', 'ld-val'); el.focus();
+    val.scrollIntoView({ block: 'nearest' });
+  }
+  function valid() {
+    val.classList.remove('show'); val.textContent = '';
+    ['name', 'phone'].forEach(function (n) { form.elements[n].removeAttribute('aria-invalid'); form.elements[n].removeAttribute('aria-describedby'); });
+  }
   function ev(name, p) { try { if (window.gtag) gtag('event', name, p); } catch (_) {} }
 
   function open(prod, href) {
     product = prod; lastFocus = document.activeElement;
     h.textContent = prod === 'General inquiry' ? 'Want to hear more?' : 'Want to hear more about ' + prod + '?';
-    ok.classList.remove('show'); er.classList.remove('show'); btn.disabled = false; btn.innerHTML = btnTxt;
+    ok.classList.remove('show'); er.classList.remove('show'); valid(); btn.disabled = false; btn.innerHTML = btnTxt;
     var here = href && href.replace(/#.*$/, '') === location.pathname;
     if (href && href.charAt(0) === '/' && !here) { more.href = href; more.hidden = false; } else { more.hidden = true; }
     box.classList.add('on'); document.documentElement.classList.add('ld-open');
@@ -76,15 +89,17 @@
   box.addEventListener('click', function (e) { if (e.target === box) close(); });
   box.querySelector('.ld-x').addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('on')) close(); });
+  ['name', 'phone'].forEach(function (n) { form.elements[n].addEventListener('input', valid); });
   waAlt.addEventListener('click', function () { this.href = WA_BASE + encodeURIComponent(waMsg()); });
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
-    ok.classList.remove('show'); er.classList.remove('show');
+    ok.classList.remove('show'); er.classList.remove('show'); valid();
     var data = { name: v('name'), phone: v('phone'), biz: '', goal: v('goal'), website: v('website'), product: product, source: location.pathname + (location.search || '') + ' (inquiry window)' };
-    if (!data.name) { alert('Just your name and phone, and I\'ll get back to you.'); form.elements.name.focus(); return; }
-    var ph = data.phone.replace(/[\s().-]/g, '').replace(/^(\+|00)?972/, '0');  // 13.12.2026: גם +972 / 972 / 00972 ורווחים
-    if (!/^0(5\d{8}|7\d{8}|[23489]\d{7})$/.test(ph)) { alert('The phone number doesn\'t look right.'); form.elements.phone.focus(); return; }
+    if (!data.name) { invalid('name', 'Just your name and phone, and I\'ll get back to you.'); return; }
+    var raw = data.phone.replace(/[\s().-]/g, ''), ph = raw.replace(/^(\+|00)?972/, '0');  // 13.12.2026: גם +972 / 972 / 00972 ורווחים
+    var intl = document.documentElement.lang === 'en' && /^\+\d{7,15}$/.test(raw);  // 31.12.2026: בדף האנגלי גם מספר בינלאומי, + ואחריו 7 עד 15 ספרות
+    if (!intl && !/^0(5\d{8}|7\d{8}|[23489]\d{7})$/.test(ph)) { invalid('phone', 'The phone number doesn\'t look right. For a number outside Israel, start with + and the country code.'); return; }
     var wa = WA_BASE + encodeURIComponent(waMsg());
     btn.disabled = true; btn.textContent = 'Sending…';
     try {
